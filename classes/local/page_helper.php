@@ -514,6 +514,20 @@ class page_helper {
     }
 
     /**
+     * Escape a text for HTML that Moodle may already have formatted, e.g. a name from format_string().
+     *
+     * format_string() turns "&" into "&amp;". Escaping that result again with s() would show "&amp;"
+     * on the page, e.g. for a course category "Teaching & Studies". So entities are decoded first and
+     * the text is then escaped exactly once. Works for plain text as well.
+     *
+     * @param string $text Plain text or text formatted for HTML.
+     * @return string Text escaped for HTML.
+     */
+    public static function escape(string $text): string {
+        return s(html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
+
+    /**
      * Render a number with a tooltip that lists the items behind it.
      *
      * Used in the job list for the number of targets and rules. The tooltip
@@ -521,7 +535,7 @@ class page_helper {
      * With a URL, the number links to the page with the full list.
      *
      * @param int $count Number to show.
-     * @param string[] $items Plain text items for the tooltip, already sorted.
+     * @param string[] $items Items for the tooltip, already sorted; plain text or formatted names, see {@see self::escape()}.
      * @param moodle_url|null $url Page with the full list, or null for no link.
      * @param int $max Maximum number of items in the tooltip.
      * @return string HTML of the number.
@@ -530,7 +544,7 @@ class page_helper {
         if ($count === 0 || !$items) {
             return (string) $count;
         }
-        $lines = array_map('s', array_slice($items, 0, $max));
+        $lines = array_map([self::class, 'escape'], array_slice($items, 0, $max));
         if (count($items) > $max) {
             $lines[] = s(get_string('list_more', 'tool_capscheduler', count($items) - $max));
         }
@@ -558,7 +572,7 @@ class page_helper {
      * @return string HTML of the name.
      */
     public static function target_name(string $name, string $idnumberpath): string {
-        $html = s($name);
+        $html = self::escape($name);
         if ($idnumberpath !== '') {
             $html .= html_writer::div(s($idnumberpath), 'small text-muted');
         }
@@ -742,7 +756,7 @@ class page_helper {
             }
 
             $row = new html_table_row([
-                s($item->contextname),
+                self::escape($item->contextname),
                 s($item->rolename),
                 $capability,
                 $current,
@@ -776,13 +790,13 @@ class page_helper {
      */
     public static function responsive_message(string $full, string $short): string {
         if ($full === $short) {
-            return s($full);
+            return self::escape($full);
         }
-        $abbreviation = html_writer::span(s($short), '', ['aria-hidden' => 'true']) .
-            html_writer::span(s($full), 'visually-hidden');
-        return html_writer::span(s($full), 'd-none d-lg-inline') .
+        $abbreviation = html_writer::span(self::escape($short), '', ['aria-hidden' => 'true']) .
+            html_writer::span(self::escape($full), 'visually-hidden');
+        return html_writer::span(self::escape($full), 'd-none d-lg-inline') .
             html_writer::span($abbreviation, 'd-lg-none', [
-                'title' => $full,
+                'title' => html_entity_decode($full, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
                 'data-bs-toggle' => 'tooltip',
                 'tabindex' => 0,
             ]);

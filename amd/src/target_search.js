@@ -80,7 +80,9 @@ export const processResults = (selector, result) => {
         return document.querySelector(selector).dataset.overflow;
     }
     return result.targets.map((target) => {
-        let label = escapeHtml(target.name);
+        // The name is already formatted for HTML by the server (format_string), so it is not escaped again;
+        // otherwise "&" in a name would show as "&amp;".
+        let label = target.name;
         if (target.idnumberpath) {
             label += '<br><small class="text-muted">' + escapeHtml(target.idnumberpath) + '</small>';
         }

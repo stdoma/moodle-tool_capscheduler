@@ -124,7 +124,7 @@ class import {
     public static function analyse_job(array $job, string $timezone, bool $samesite): stdClass {
         $levels = ['coursecat' => CONTEXT_COURSECAT, 'course' => CONTEXT_COURSE];
         $warnmodes = ['global' => job::WARN_GLOBAL, 'on' => job::WARN_ON, 'off' => job::WARN_OFF];
-        $name = trim((string) ($job['name'] ?? ''));
+        $name = self::clean_text($job['name'] ?? '');
         $level = $levels[$job['targetlevel'] ?? ''] ?? null;
 
         $result = (object) [
@@ -158,9 +158,10 @@ class import {
         }
 
         // Folder: an existing folder with the same name is used, otherwise it can be created.
-        if (!empty($job['folder']['name'])) {
+        $foldername = is_array($job['folder'] ?? null) ? self::clean_text($job['folder']['name'] ?? '') : '';
+        if ($foldername !== '') {
             $result->folder = [
-                'name' => (string) $job['folder']['name'],
+                'name' => $foldername,
                 'description' => (string) ($job['folder']['description'] ?? ''),
                 'descriptionformat' => (int) ($job['folder']['descriptionformat'] ?? FORMAT_HTML),
             ];
@@ -192,6 +193,8 @@ class import {
             if (!is_array($target)) {
                 continue;
             }
+            // The path of a category must be a list; a file edited by hand may contain something else.
+            $target['path'] = is_array($target['path'] ?? null) ? $target['path'] : [];
             $contextid = ($target['type'] ?? '') === ($level === CONTEXT_COURSE ? 'course' : 'coursecat')
                 ? self::find_target($target, $samesite)
                 : null;
@@ -205,7 +208,7 @@ class import {
                 continue;
             }
             $field = (string) ($pattern['field'] ?? pattern::FIELD_IDNUMBER);
-            $text = trim((string) ($pattern['pattern'] ?? ''));
+            $text = self::clean_text($pattern['pattern'] ?? '');
             $usable = isset($fields[$field]) && trim(str_replace(['*', '?'], '', $text)) !== '';
             $result->patterns[] = (object) [
                 'label' => get_string('pattern_label', 'tool_capscheduler', (object) [
@@ -315,6 +318,23 @@ class import {
 
     // ----------------------------------------------------------------------------------------------------------------
     // Helpers.
+
+    /**
+     * Clean a text of the file for a name or pattern: no HTML, no line breaks, at most 255 characters.
+     *
+     * The file may have been edited by hand. Names and patterns are saved as plain text with the length of
+     * their database fields, so a text that does not fit would otherwise only fail when the job is saved.
+     *
+     * @param mixed $value Value of the file.
+     * @return string Cleaned text, or an empty string if the value is no text.
+     */
+    private static function clean_text($value): string {
+        if (!is_scalar($value)) {
+            return '';
+        }
+        $text = trim(preg_replace('/\s+/u', ' ', clean_param((string) $value, PARAM_TEXT)));
+        return \core_text::substr($text, 0, 255);
+    }
 
     /**
      * Read the schedule of a job of the file.
@@ -441,7 +461,7 @@ class import {
      * @return string Description of the target.
      */
     private static function target_label(array $target): string {
-        $names = array_column($target['path'] ?? [], 'name');
+        $names = array_column(is_array($target['path'] ?? null) ? $target['path'] : [], 'name');
         $names[] = (string) ($target['name'] ?? '?');
         $label = implode(' / ', $names);
         if (!empty($target['idnumber'])) {

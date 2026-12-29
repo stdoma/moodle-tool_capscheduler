@@ -91,6 +91,19 @@ job to further persons or to other persons instead.
 - The capability `tool/capscheduler:view` (system context) lets other users view the
   jobs, the history, the prechecks and the upcoming runs, and export jobs.
 
+## Security notes
+
+- **Patterns for courses** compare with the short name or the ID number of the courses.
+  By default, teachers can change both for their own courses
+  (`moodle/course:changeshortname`, `moodle/course:changeidnumber`), and so can decide
+  whether a pattern finds their course. Where this must not happen, select the courses
+  directly, use a job for course categories (only managers can change their ID numbers),
+  or remove these capabilities from teachers.
+- Users with `tool/capscheduler:view` see the names of all targets, including hidden
+  course categories and courses, and the names of the administrators who started runs.
+- The command line script can only be run on the server itself; Moodle refuses to run
+  command line scripts from the web.
+
 ## Command line
 
 ```

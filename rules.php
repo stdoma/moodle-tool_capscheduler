@@ -121,7 +121,11 @@ echo page_helper::noscript_sticky_footer();
 echo page_helper::job_navigation($jobid, 'rules');
 echo $OUTPUT->heading($title);
 echo page_helper::archived_notice($job);
-echo html_writer::tag('p', get_string('rule_intro', 'tool_capscheduler'));
+// The names of the permissions come from Moodle, so the explanation uses the names of the site's language.
+echo html_writer::tag('p', get_string('rule_intro', 'tool_capscheduler', (object) [
+    'inherit' => get_string('inherit', 'role'),
+    'prohibit' => get_string('prohibit', 'role'),
+]));
 
 // Role selector. Roles that already have rules show their number of rules.
 $counts = $DB->get_records_sql_menu(

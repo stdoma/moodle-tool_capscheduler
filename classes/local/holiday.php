@@ -209,7 +209,7 @@ class holiday extends persistent {
             }
             $holiday = new self(0, (object) [
                 'day' => (int) $day,
-                'name' => \core_text::substr((string) $name, 0, 255),
+                'name' => \core_text::substr(clean_param((string) $name, PARAM_TEXT), 0, 255),
                 'enabled' => (int) ($enabled[$day] ?? 1),
             ]);
             $holiday->create();

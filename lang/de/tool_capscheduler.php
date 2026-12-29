@@ -374,6 +374,9 @@ $string['pattern_added'] = 'Das Muster wurde hinzugefügt.';
 $string['pattern_deleteconfirm'] = 'Soll das Muster „{$a}“ wirklich aus diesem Job entfernt werden? Der Job wird dabei deaktiviert.';
 $string['pattern_deleted'] = 'Das Muster wurde entfernt.';
 $string['pattern_field'] = 'Vergleichen mit';
+$string['pattern_field_help'] = 'Legt fest, ob das Muster mit der ID-Nummer oder dem Kurznamen der Kurse verglichen wird.
+
+**Wichtig:** Kurzname und ID-Nummer eines Kurses können standardmäßig auch die Trainer/innen des Kurses ändern (Rechte moodle/course:changeshortname und moodle/course:changeidnumber). Wer das darf, kann einen Kurs so umbenennen, dass ein Muster ihn findet oder nicht mehr findet. Für Jobs, bei denen das nicht passieren darf, wählen Sie die Kurse direkt aus, nutzen Sie einen Job für Kursbereiche (deren ID-Nummer nur Manager/innen ändern können) oder entziehen Sie Trainer/innen diese Rechte. Der Precheck und die Vorwarnung zeigen, welche Kurse ein Muster im jeweiligen Moment findet.';
 $string['pattern_field_idnumber'] = 'ID-Nummer';
 $string['pattern_field_shortname'] = 'Kurzname';
 $string['pattern_intro'] = 'Ein Muster fügt alle Kursbereiche bzw. Kurse der ganzen Website hinzu, deren ID-Nummer (bei Kursen auch: Kurzname) dazu passt. Es wird bei jedem Precheck und jedem Lauf neu aufgelöst, später angelegte Bereiche oder Kurse sind also auch dabei. Namen werden nie verglichen.';
@@ -428,6 +431,7 @@ $string['precheck_filter_unchanged'] = 'Unverändert';
 $string['precheck_filter_warning'] = 'Warnungen';
 $string['precheck_inherited'] = 'Liegt in „{$a}“, das ebenfalls Ziel des Jobs ist: Die Berechtigung wird dort gesetzt und ohnehin vererbt.';
 $string['precheck_inherited_short'] = 'Wird von „{$a}“ geerbt';
+$string['precheck_intro'] = 'Der Precheck zeigt für jedes Ziel, jede Rolle und jede Capability, was der Job jetzt ändern würde: den aktuellen und den neuen Wert. Er läuft außerdem automatisch mit der Vorwarnung und unmittelbar vor jedem Lauf. Fehler verhindern den Lauf, Warnungen nicht. „Unverändert“ heißt, dass der Wert bereits stimmt.';
 $string['precheck_noentries'] = 'Der Reverse-Job hat keine Einträge.';
 $string['precheck_noproblems'] = 'Keine Fehler oder Warnungen.';
 $string['precheck_norules'] = 'Der Job hat keine Regeln.';
@@ -515,7 +519,7 @@ $string['rule_capability'] = 'Capability';
 $string['rule_filter'] = 'Filter';
 $string['rule_filter_placeholder'] = 'Capability oder Komponente';
 $string['rule_filter_rulesonly'] = 'Nur Capabilities mit Regel anzeigen';
-$string['rule_intro'] = 'Wählen Sie eine Rolle und legen Sie fest, welche Rechte dieser Job für sie setzen soll. „Keine Änderung“ bedeutet, dass der Job diese Capability nicht verändert. Die Regeln gelten für alle Ziele des Jobs.';
+$string['rule_intro'] = 'Wählen Sie eine Rolle und legen Sie fest, welche Rechte dieser Job für sie setzen soll. Die Regeln gelten für alle Ziele des Jobs. „Keine Änderung“ bedeutet, dass der Job diese Capability nicht verändert. „{$a->inherit}“ entfernt ein vorhandenes Override im Ziel; dann gilt wieder der Wert von weiter oben. „{$a->prohibit}“ gilt auch in allen Unterbereichen und Kursen und lässt sich dort nicht mehr erlauben.';
 $string['rule_nochange'] = 'Keine Änderung';
 $string['rule_role'] = 'Rolle';
 $string['rule_saved'] = 'Die Regeln wurden gespeichert.';

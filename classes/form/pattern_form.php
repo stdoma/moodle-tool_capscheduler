@@ -48,6 +48,7 @@ class pattern_form extends \moodleform {
         // Courses can be compared by ID number or short name, course categories only by ID number.
         if (count($fields) > 1) {
             $mform->addElement('select', 'field', get_string('pattern_field', 'tool_capscheduler'), $fields);
+            $mform->addHelpButton('field', 'pattern_field', 'tool_capscheduler');
         } else {
             $mform->addElement('hidden', 'field', pattern::FIELD_IDNUMBER);
         }

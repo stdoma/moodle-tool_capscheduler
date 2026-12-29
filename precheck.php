@@ -90,6 +90,7 @@ echo page_helper::noscript_sticky_footer();
 echo page_helper::job_navigation($jobid, 'precheck');
 echo $OUTPUT->heading($title);
 echo page_helper::archived_notice($job);
+echo html_writer::tag('p', get_string('precheck_intro', 'tool_capscheduler'));
 
 // Summary: can the job run?
 $status = $precheck->get_status();

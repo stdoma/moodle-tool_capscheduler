@@ -89,6 +89,16 @@ final class page_helper_test extends \advanced_testcase {
     }
 
     /**
+     * escape() escapes plain text and names formatted by Moodle exactly once.
+     */
+    public function test_escape(): void {
+        $this->assertSame('Teaching &amp; Studies', page_helper::escape('Teaching & Studies'));
+        $this->assertSame('Teaching &amp; Studies', page_helper::escape(format_string('Teaching & Studies')));
+        $this->assertSame('&lt;b&gt;', page_helper::escape('&lt;b&gt;'));
+        $this->assertSame('&quot;A&quot;', page_helper::escape('"A"'));
+    }
+
+    /**
      * precheck_problems() shows a note without problems, otherwise the errors and warnings up to the limit.
      */
     public function test_precheck_problems(): void {

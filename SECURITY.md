@@ -14,7 +14,7 @@ therefore taken seriously.
 Please do **not** report security vulnerabilities in public issues.
 
 Report them privately via GitHub:
-[Report a vulnerability](https://github.com/<konto>/moodle-tool_capscheduler/security/advisories/new)
+[Report a vulnerability](https://github.com/stdoma/moodle-tool_capscheduler/security/advisories/new)
 
 Please include:
 

@@ -209,7 +209,7 @@ foreach (array_keys($names) as $entryid) {
     $entry = $entries[$entryid];
     $label = $entry->get_label($roles);
     $cells = [
-        s($entry->get_display_name()),
+        page_helper::escape($entry->get_display_name()),
         s($roles[$entry->get('roleid')] ?? get_string('precheck_rolename_missing', 'tool_capscheduler', $entry->get('roleid'))),
         s($entry->get('capability')),
         $permissions[(int) $entry->get('expected')],

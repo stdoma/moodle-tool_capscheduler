@@ -158,7 +158,7 @@ if ($bulkaction === 'delete' && data_submitted() && confirm_sesskey()) {
     foreach (array_values($targetids) as $index => $targetid) {
         $target = target::get_record(['id' => $targetid, 'jobid' => $jobid]);
         if ($target) {
-            $names[] = s($target->get_display_name());
+            $names[] = page_helper::escape($target->get_display_name());
             $params['targetids[' . $index . ']'] = $targetid;
         }
     }

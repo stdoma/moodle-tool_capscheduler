@@ -192,6 +192,25 @@ final class import_test extends \advanced_testcase {
     }
 
     /**
+     * analyse_job() cleans names and patterns of a file edited by hand, so the job can be saved.
+     */
+    public function test_analyse_job_cleans_texts(): void {
+        $job = $this->export_job()['jobs'][0];
+        $job['name'] = "  <b>Bold</b>\n job " . str_repeat('x', 300);
+        $job['folder'] = ['name' => ['not', 'a', 'text']];
+        $job['patterns'] = [['field' => 'idnumber', 'pattern' => '<i>SMSB</i>-*']];
+        $job['targets'][0]['path'] = 'not a list';
+
+        $analysis = import::analyse_job($job, 'Europe/Berlin', true);
+
+        $this->assertSame(255, \core_text::strlen($analysis->name));
+        $this->assertStringStartsWith('Bold job xxx', $analysis->name);
+        $this->assertNull($analysis->folder);
+        $this->assertSame('SMSB-*', $analysis->patterns[0]->pattern);
+        $this->assertCount(1, $analysis->targets);
+    }
+
+    /**
      * create_job() saves an inactive job with the targets, rules and run times that were found.
      */
     public function test_create_job(): void {
