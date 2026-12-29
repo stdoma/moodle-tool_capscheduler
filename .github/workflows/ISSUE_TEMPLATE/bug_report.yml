@@ -1,0 +1,106 @@
+name: Bug report
+description: Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Please do **not** report security vulnerabilities here,
+        see the security policy instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A short description of the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The steps that lead to the problem, as precise as possible.
+      placeholder: |
+        1. Go to Site administration › Plugins › Admin tools › Capability scheduler › Jobs
+        2. Open the precheck of a job with ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+
+  - type: dropdown
+    id: moodle
+    attributes:
+      label: Moodle version
+      options:
+        - "5.1"
+        - "5.2"
+        - "5.3"
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: moodlebuild
+    attributes:
+      label: Moodle release
+      description: "Site administration › Notifications, at the bottom, e.g. 5.1.10+ (Build: 20261215)"
+
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+      description: Site administration › Plugins › Plugins overview, e.g. 1.0.0 (2026122900)
+    validations:
+      required: true
+
+  - type: input
+    id: php
+    attributes:
+      label: PHP version
+      placeholder: e.g. 8.3
+
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options:
+        - PostgreSQL
+        - MariaDB
+        - MySQL
+        - Other
+
+  - type: textarea
+    id: debug
+    attributes:
+      label: Debug output
+      description: Error messages with debugging set to DEVELOPER, if any.
+      render: text
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. You can paste images here.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I have searched the existing issues and this bug has not been reported yet.
+          required: true
