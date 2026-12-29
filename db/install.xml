@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="admin/tool/capscheduler/db" VERSION="20261229" COMMENT="XMLDB file for tool_capscheduler"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+    <TABLES>
+        <TABLE NAME="tool_capscheduler_folder" COMMENT="Folders to group jobs">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="description" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="descriptionformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+            <FIELD NAME="parentid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Parent folder; prepared for a folder tree, not used yet"/>
+            <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="parentid" TYPE="foreign" FIELDS="parentid" REFTABLE="tool_capscheduler_folder" REFFIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_job" COMMENT="Scheduled capability jobs">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="folderid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Folder the job belongs to; null = no folder"/>
+            <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="description" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="descriptionformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+            <FIELD NAME="targetlevel" TYPE="int" LENGTH="4" NOTNULL="true" SEQUENCE="false" COMMENT="Context level: 40 = category, 50 = course"/>
+            <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="archived" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="scheduletype" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 = none, 1 = interval, 2 = list"/>
+            <FIELD NAME="intervaldays" TYPE="int" LENGTH="4" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="intervaltime" TYPE="int" LENGTH="5" NOTNULL="false" SEQUENCE="false" COMMENT="Seconds after midnight, site timezone"/>
+            <FIELD NAME="startdate" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="enddate" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="nextrun" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="lastrun" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="maxdelay" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Seconds; null = use global setting"/>
+            <FIELD NAME="warnmode" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 = global, 1 = on, 2 = off"/>
+            <FIELD NAME="warnsentfor" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Run time the last pre-warning was sent for"/>
+            <FIELD NAME="recipientmode" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Notification recipients: 0 = global, 1 = in addition to the global ones, 2 = instead of them"/>
+            <FIELD NAME="createreverse" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="reverseofjobid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Set if this job is the reverse job of another job"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="folderid" TYPE="foreign" FIELDS="folderid" REFTABLE="tool_capscheduler_folder" REFFIELDS="id"/>
+            <KEY NAME="reverseofjobid" TYPE="foreign" FIELDS="reverseofjobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="enabled-archived-nextrun" UNIQUE="false" FIELDS="enabled, archived, nextrun"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_schedule" COMMENT="Fixed run times for jobs with schedule type list">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="jobid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="runtime" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="jobid" TYPE="foreign" FIELDS="jobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="jobid-runtime" UNIQUE="true" FIELDS="jobid, runtime"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_target" COMMENT="Course categories or courses a job is applied to">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="jobid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="contextid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="jobid" TYPE="foreign" FIELDS="jobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+            <KEY NAME="contextid" TYPE="foreign" FIELDS="contextid" REFTABLE="context" REFFIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="jobid-contextid" UNIQUE="true" FIELDS="jobid, contextid"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_pattern" COMMENT="Patterns of a job: all course categories or courses whose ID number or short name matches are targets">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="jobid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="field" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="idnumber" SEQUENCE="false" COMMENT="Field the pattern is compared with: idnumber or shortname"/>
+            <FIELD NAME="pattern" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Pattern with * and ? as placeholders"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="jobid" TYPE="foreign" FIELDS="jobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="jobid-field-pattern" UNIQUE="true" FIELDS="jobid, field, pattern"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_rule" COMMENT="Permission rules of a job, applied to every target of the job">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="jobid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="roleid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="capability" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="permission" TYPE="int" LENGTH="5" NOTNULL="true" SEQUENCE="false" COMMENT="CAP_INHERIT, CAP_ALLOW, CAP_PREVENT or CAP_PROHIBIT"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="jobid" TYPE="foreign" FIELDS="jobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+            <KEY NAME="roleid" TYPE="foreign" FIELDS="roleid" REFTABLE="role" REFFIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="jobid-roleid-capability" UNIQUE="true" FIELDS="jobid, roleid, capability"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_recipient" COMMENT="Additional notification recipients per job">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="jobid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="jobid" TYPE="foreign" FIELDS="jobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+            <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="jobid-userid" UNIQUE="true" FIELDS="jobid, userid"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_run" COMMENT="One execution of a job">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="jobid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="jobname" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Name of the job at the time of the run"/>
+            <FIELD NAME="origin" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 = schedule, 1 = manual, 2 = undo, 3 = command line"/>
+            <FIELD NAME="status" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 = running, 1 = success, 2 = failed, 3 = missed, 4 = aborted by precheck"/>
+            <FIELD NAME="timescheduled" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Planned run time; null for manual runs"/>
+            <FIELD NAME="timestarted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timefinished" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="User who started the run; null for cron"/>
+            <FIELD NAME="revertofrunid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Run that was undone by this run"/>
+            <FIELD NAME="message" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+            <FIELD NAME="countchanged" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Number of changed permissions"/>
+            <FIELD NAME="countunchanged" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Number of permissions that had the new value already"/>
+            <FIELD NAME="countskipped" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Number of skipped permissions"/>
+            <FIELD NAME="counterror" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Number of failed changes"/>
+            <FIELD NAME="detailspurged" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="jobid" TYPE="foreign" FIELDS="jobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+            <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+            <KEY NAME="revertofrunid" TYPE="foreign" FIELDS="revertofrunid" REFTABLE="tool_capscheduler_run" REFFIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="jobid-timestarted" UNIQUE="false" FIELDS="jobid, timestarted"/>
+            <INDEX NAME="status" UNIQUE="false" FIELDS="status"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_change" COMMENT="Change log per context, role and capability for a run">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="runid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="contextid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="roleid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="capability" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="oldpermission" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 = not set (inherit)"/>
+            <FIELD NAME="newpermission" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="result" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 = changed, 1 = unchanged, 2 = skipped, 3 = error"/>
+            <FIELD NAME="message" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="runid" TYPE="foreign" FIELDS="runid" REFTABLE="tool_capscheduler_run" REFFIELDS="id"/>
+            <KEY NAME="contextid" TYPE="foreign" FIELDS="contextid" REFTABLE="context" REFFIELDS="id"/>
+            <KEY NAME="roleid" TYPE="foreign" FIELDS="roleid" REFTABLE="role" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="contextid-roleid-capability" UNIQUE="false" FIELDS="contextid, roleid, capability"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_reverse" COMMENT="Entries of reverse jobs: the permissions to restore per context, role and capability">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="jobid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The reverse job"/>
+            <FIELD NAME="contextid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="roleid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="capability" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="permission" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Permission to restore, 0 = remove the override (inherit)"/>
+            <FIELD NAME="expected" TYPE="int" LENGTH="5" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Permission the original job set; only then the entry is restored"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="jobid" TYPE="foreign" FIELDS="jobid" REFTABLE="tool_capscheduler_job" REFFIELDS="id"/>
+            <KEY NAME="contextid" TYPE="foreign" FIELDS="contextid" REFTABLE="context" REFFIELDS="id"/>
+            <KEY NAME="roleid" TYPE="foreign" FIELDS="roleid" REFTABLE="role" REFFIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="jobid-contextid-roleid-capability" UNIQUE="true" FIELDS="jobid, contextid, roleid, capability"/>
+        </INDEXES>
+        </TABLE>
+
+        <TABLE NAME="tool_capscheduler_holiday" COMMENT="Holidays: no pre-warnings are sent on these days">
+        <FIELDS>
+            <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+            <FIELD NAME="day" TYPE="int" LENGTH="8" NOTNULL="true" SEQUENCE="false" COMMENT="Day as YYYYMMDD in the timezone of the server"/>
+            <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+            <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="1 = considered for the pre-warnings, 0 = ignored"/>
+            <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        </FIELDS>
+        <KEYS>
+            <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+        </KEYS>
+        <INDEXES>
+            <INDEX NAME="day" UNIQUE="true" FIELDS="day"/>
+        </INDEXES>
+        </TABLE>
+    </TABLES>
+</XMLDB>
