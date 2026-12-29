@@ -92,21 +92,23 @@ final class generator_test extends \advanced_testcase {
     // Content of jobs.
 
     /**
-     * Targets can be given as category, course or context.
+     * Targets can be given as category, course or context; the job must have the matching target level.
      */
     public function test_create_target(): void {
-        $job = $this->generator->create_job();
+        $categoryjob = $this->generator->create_job();
+        $coursejob = $this->generator->create_job(['targetlevel' => 'course']);
         $category = $this->getDataGenerator()->create_category();
         $course = $this->getDataGenerator()->create_course();
         $context = \context_coursecat::instance($this->getDataGenerator()->create_category()->id);
 
-        $target = $this->generator->create_target(['jobid' => $job->get('id'), 'categoryid' => $category->id]);
+        $target = $this->generator->create_target(['jobid' => $categoryjob->get('id'), 'categoryid' => $category->id]);
         $this->assertEquals(\context_coursecat::instance($category->id)->id, $target->get('contextid'));
-        $target = $this->generator->create_target(['jobid' => $job->get('id'), 'courseid' => $course->id]);
-        $this->assertEquals(\context_course::instance($course->id)->id, $target->get('contextid'));
-        $target = $this->generator->create_target(['jobid' => $job->get('id'), 'contextid' => $context->id]);
+        $target = $this->generator->create_target(['jobid' => $categoryjob->get('id'), 'contextid' => $context->id]);
         $this->assertEquals($context->id, $target->get('contextid'));
-        $this->assertSame(3, target::count_records(['jobid' => $job->get('id')]));
+        $target = $this->generator->create_target(['jobid' => $coursejob->get('id'), 'courseid' => $course->id]);
+        $this->assertEquals(\context_course::instance($course->id)->id, $target->get('contextid'));
+        $this->assertSame(2, target::count_records(['jobid' => $categoryjob->get('id')]));
+        $this->assertSame(1, target::count_records(['jobid' => $coursejob->get('id')]));
     }
 
     /**

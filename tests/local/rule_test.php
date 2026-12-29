@@ -282,6 +282,8 @@ final class rule_test extends \advanced_testcase {
      */
     public function test_save_for_role_is_all_or_nothing(): void {
         $this->resetAfterTest();
+        // The rollback must really reach the database; on PostgreSQL the test itself runs in a transaction.
+        $this->preventResetByRollback();
         $job = $this->create_job();
 
         try {

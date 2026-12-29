@@ -84,8 +84,8 @@ body[id^="page-admin-tool-capscheduler"] .reportbuilder-table > tbody > tr.tool-
 
 /* Action icons: closer together than the Moodle default. */
 .tool-capscheduler-actions .action-icon {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    margin-left: 0 !important; /* stylelint-disable-line declaration-no-important */
+    margin-right: 0 !important; /* stylelint-disable-line declaration-no-important */
 }
 
 /* Entries of the action menu that cannot be used now, e.g. "Run now" without targets or rules. */
@@ -249,5 +249,5 @@ body[id^="page-admin-tool-capscheduler"] .stickyfooter fieldset div {
    navigation bar of the theme. So the calendar is shown in front of it. Moodle sets the z-index inline,
    therefore !important. */
 body[id^="page-admin-tool-capscheduler"] #dateselector-calendar-panel {
-    z-index: 1035 !important;
+    z-index: 1035 !important; /* stylelint-disable-line declaration-no-important */
 }

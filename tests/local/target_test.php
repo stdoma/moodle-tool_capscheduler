@@ -338,6 +338,8 @@ final class target_test extends \advanced_testcase {
      */
     public function test_add_to_job_is_all_or_nothing(): void {
         $this->resetAfterTest();
+        // The rollback must really reach the database; on PostgreSQL the test itself runs in a transaction.
+        $this->preventResetByRollback();
         $job = $this->create_job();
 
         try {
