@@ -370,6 +370,7 @@ class provider implements
      * @return bool True if the system context is in the list.
      */
     private static function contains_system_context(array $contextids): bool {
-        return in_array(SYSCONTEXTID, array_map('intval', $contextids), true);
+        // SYSCONTEXTID comes from the database record and may be a string, depending on the database driver.
+        return in_array((int) SYSCONTEXTID, array_map('intval', $contextids), true);
     }
 }

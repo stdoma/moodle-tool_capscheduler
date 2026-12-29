@@ -374,10 +374,10 @@ $string['pattern_added'] = 'The pattern has been added.';
 $string['pattern_deleteconfirm'] = 'Do you really want to remove the pattern "{$a}" from this job? The job will be deactivated.';
 $string['pattern_deleted'] = 'The pattern has been removed.';
 $string['pattern_field'] = 'Compare with';
-$string['pattern_field_idnumber'] = 'ID number';
 $string['pattern_field_help'] = 'Whether the pattern is compared with the ID number or the short name of the courses.
 
 **Important:** By default, teachers can also change the short name and the ID number of their courses (capabilities moodle/course:changeshortname and moodle/course:changeidnumber). Whoever may do this can rename a course so that a pattern finds it, or no longer finds it. For jobs where this must not happen, select the courses directly, use a job for course categories (only managers can change their ID numbers), or remove these capabilities from teachers. The precheck and the pre-warning show which courses a pattern finds at that moment.';
+$string['pattern_field_idnumber'] = 'ID number';
 $string['pattern_field_shortname'] = 'Short name';
 $string['pattern_intro'] = 'A pattern adds all course categories or courses whose ID number (for courses also: short name) matches it, from the whole site. It is resolved whenever the job is checked or runs, so categories or courses created later are included as well. Names are never compared.';
 $string['pattern_label'] = '{$a->pattern} ({$a->field})';
