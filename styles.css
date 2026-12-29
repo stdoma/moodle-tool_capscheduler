@@ -61,7 +61,6 @@
 }
 
 
-
 /* ---------------------------------------------------------------------------------------------------
     Job list (index.php, system report of the report builder).
    --------------------------------------------------------------------------------------------------- */
@@ -118,7 +117,6 @@ body[id^="page-admin-tool-capscheduler"] .dropdown-item[aria-disabled="true"] {
 span.tool-capscheduler-count {
     cursor: help;
 }
-
 
 
 /* ---------------------------------------------------------------------------------------------------
@@ -181,7 +179,6 @@ span.tool-capscheduler-count {
 }
 
 
-
 /* ---------------------------------------------------------------------------------------------------
     Expandable rows: history of a job, confirmation pages (page_helper::details_toggle()).
    --------------------------------------------------------------------------------------------------- */
@@ -203,7 +200,6 @@ body[id^="page-admin-tool-capscheduler"] .tool-capscheduler-toggle[aria-expanded
 }
 
 
-
 /* ---------------------------------------------------------------------------------------------------
     Navigation bar at the top of the pages of a job (page_helper::job_navigation()).
    --------------------------------------------------------------------------------------------------- */
@@ -220,7 +216,6 @@ body[id^="page-admin-tool-capscheduler"] .tool-capscheduler-toggle[aria-expanded
 .tool-capscheduler-nav .urlselect {
     margin: 0;
 }
-
 
 
 /* ---------------------------------------------------------------------------------------------------
