@@ -75,6 +75,25 @@ class job extends base {
     }
 
     /**
+     * Initialise the entity: add its columns and filters, and the filters as conditions.
+     *
+     * Moodle 5.2 and later do this in the base class. Moodle 5.1 declares the
+     * method abstract, so every entity must implement it; this implementation
+     * works in all supported versions.
+     *
+     * @return self
+     */
+    public function initialise(): self {
+        foreach ($this->get_available_columns() as $column) {
+            $this->add_column($column);
+        }
+        foreach ($this->get_available_filters() as $filter) {
+            $this->add_filter($filter)->add_condition($filter);
+        }
+        return $this;
+    }
+
+    /**
      * Define the columns of the entity.
      *
      * @return column[] Columns.
