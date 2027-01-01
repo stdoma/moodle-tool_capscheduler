@@ -10,6 +10,7 @@ checks beforehand whether everything is in order, logs every change and can undo
 ## Requirements
 
 - Moodle 5.1 to 5.3
+- PostgreSQL, MySQL or MariaDB. Microsoft SQL Server is not tested.
 - Cron must run, as the jobs are run by a scheduled task.
 
 ## Installation
